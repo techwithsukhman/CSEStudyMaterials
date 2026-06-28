@@ -21,12 +21,15 @@ body {
     line-height: 1.6;
 }
 
+/* Mobile-first/Responsive Header Layout */
 header {
     background-color: var(--card-bg);
     padding: 1rem 2rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap; /* Allows nav to wrap below logo on small screens */
+    gap: 1rem;       /* Adds spacing when wrapped */
     box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     position: sticky;
     top: 0;
@@ -37,6 +40,13 @@ header {
     font-size: 1.3rem;
     font-weight: bold;
     color: var(--primary);
+    white-space: nowrap; /* Prevents logo text from breaking awkwardly */
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap; /* Keeps links neat if space is extremely tight */
 }
 
 .nav-link {
@@ -165,9 +175,9 @@ header {
     color: white;
 }
 
-/* New & Improved Footer Layout */
+/* Footer Layout */
 footer {
-    background-color: #0f172a; /* Dark background for a clean contrast */
+    background-color: #0f172a; 
     color: #e2e8f0;
     padding: 3rem 1rem 1.5rem 1rem;
     margin-top: 5rem;
@@ -185,7 +195,7 @@ footer {
 }
 
 .footer-section h3 {
-    color: #ccfbf1; /* Matches the minty primary accent color */
+    color: #ccfbf1; 
     font-size: 1.2rem;
     margin-bottom: 1rem;
 }
@@ -207,7 +217,7 @@ footer {
 }
 
 .footer-link {
-    color: #0ea5e9; /* Light blue link color */
+    color: #0ea5e9; 
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 600;
@@ -226,8 +236,22 @@ footer {
     color: #64748b;
 }
 
-/* Responsive fix for phones */
+/* Media Queries for Mobile Screens */
 @media (max-width: 768px) {
+    header {
+        justify-content: center; /* Center header elements on mobile */
+        padding: 1rem;
+    }
+    
+    header nav {
+        width: 100%;
+        justify-content: center; /* Center links under the logo */
+    }
+
+    .nav-link {
+        margin: 0 0.75rem; /* Balanced margins for mobile spacing */
+    }
+
     .footer-container {
         grid-template-columns: 1fr;
         gap: 2rem;
